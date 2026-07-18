@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Hasil CBT</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+}
+
+.hasil{
+
+    max-width:650px;
+
+    margin:40px auto;
+
+    background:#fff;
+
+    padding:30px;
+
+    border-radius:12px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+
+    text-align:center;
+
+}
+
+.nilai{
+
+    font-size:70px;
+
+    color:#2196F3;
+
+    font-weight:bold;
+
+    margin:20px 0;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:25px;
+
+}
+
+td{
+
+    padding:12px;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+.status{
+
+    margin-top:25px;
+
+    padding:15px;
+
+    border-radius:8px;
+
+    font-weight:bold;
+
+}
+
+.sukses{
+
+    background:#d4edda;
+
+    color:#155724;
+
+}
+
+.gagal{
+
+    background:#f8d7da;
+
+    color:#721c24;
+
+}
+
+button{
+
+    margin-top:25px;
+
+    padding:12px 30px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#2196F3;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#1976D2;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="hasil">
+
+<h2>HASIL UJIAN CBT</h2>
+
+<div class="nilai" id="nilai">0</div>
+
+<table>
+
+<tr>
+
+<td>Nama</td>
+
+<td id="nama"></td>
+
+</tr>
+
+<tr>
+
+<td>Kelas</td>
+
+<td id="kelas"></td>
+
+</tr>
+
+<tr>
+
+<td>Sekolah</td>
+
+<td id="sekolah"></td>
+
+</tr>
+
+<tr>
+
+<td>Jawaban Benar</td>
+
+<td id="benar"></td>
+
+</tr>
+
+<tr>
+
+<td>Jawaban Salah</td>
+
+<td id="salah"></td>
+
+</tr>
+
+</table>
+
+<div
+
+id="status"
+
+class="status">
+
+</div>
+
+<button onclick="selesai()">
+
+Selesai
+
+</button>
+
+</div>
+
+<script>
+
+document.getElementById("nama").textContent=
+
+localStorage.getItem("nama")||"-";
+
+document.getElementById("kelas").textContent=
+
+localStorage.getItem("kelas")||"-";
+
+document.getElementById("sekolah").textContent=
+
+localStorage.getItem("sekolah")||"-";
+
+document.getElementById("benar").textContent=
+
+localStorage.getItem("benar")||0;
+
+document.getElementById("salah").textContent=
+
+localStorage.getItem("salah")||0;
+
+document.getElementById("nilai").textContent=
+
+localStorage.getItem("nilai")||0;
+
+const status=
+
+document.getElementById("status");
+
+if(localStorage.getItem("dataTerkirim")=="YA"){
+
+    status.className="status sukses";
+
+    status.innerHTML=
+
+    "✅ Data berhasil disimpan ke Firebase Firestore.";
+
+}else{
+
+    status.className="status gagal";
+
+    status.innerHTML=
+
+    "❌ Data gagal disimpan ke Firebase.";
+
+}
+
+function selesai(){
+
+    localStorage.removeItem("jawaban");
+
+    localStorage.removeItem("benar");
+
+    localStorage.removeItem("salah");
+
+    localStorage.removeItem("nilai");
+
+    localStorage.removeItem("dataTerkirim");
+
+    localStorage.removeItem("nama");
+
+    localStorage.removeItem("kelas");
+
+    localStorage.removeItem("sekolah");
+
+    location.href="index.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

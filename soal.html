@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>CBT Online</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header class="header">
+
+<div class="header-title">
+
+<h2>CBT ONLINE</h2>
+
+<p>Computer Based Test</p>
+
+</div>
+
+<div class="peserta">
+
+<div><b id="nm"></b></div>
+
+<div id="kl"></div>
+
+<div id="sk"></div>
+
+</div>
+
+</header>
+
+
+<div class="container">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+<h3>Nomor Soal</h3>
+
+<div
+
+id="nomorContainer"
+
+class="nomor-container">
+
+</div>
+
+<div class="legend">
+
+<div>
+
+<span class="kotak aktif"></span>
+
+Aktif
+
+</div>
+
+<div>
+
+<span class="kotak selesai"></span>
+
+Sudah Dijawab
+
+</div>
+
+<div>
+
+<span class="kotak kosong"></span>
+
+Belum Dijawab
+
+</div>
+
+</div>
+
+</aside>
+
+
+<!-- KONTEN -->
+
+<main class="content">
+
+<div class="info">
+
+<div>
+
+Soal
+
+<b>
+
+<span id="no">1</span>
+
+/
+
+<span id="total">30</span>
+
+</b>
+
+</div>
+
+</div>
+
+
+<div class="progress">
+
+<div
+
+id="bar"
+
+class="bar">
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3 id="q">
+
+Memuat soal...
+
+</h3>
+
+<label class="opt"></label>
+
+<label class="opt"></label>
+
+<label class="opt"></label>
+
+<label class="opt"></label>
+
+</div>
+
+
+<div class="navigation">
+
+<button id="prevBtn">
+
+← Sebelumnya
+
+</button>
+
+<button id="nextBtn">
+
+Selanjutnya →
+
+</button>
+
+<button
+
+id="finishBtn"
+
+style="display:none">
+
+Selesai Ujian
+
+</button>
+
+</div>
+
+</main>
+
+</div>
+
+
+<!-- Loading -->
+
+<div
+
+id="loading"
+
+class="loading"
+
+style="display:none;">
+
+<div class="loading-box">
+
+<h3>Menyimpan hasil...</h3>
+
+<p>Mohon tunggu sebentar</p>
+
+</div>
+
+</div>
+
+
+<script>
+
+document.getElementById("nm").textContent =
+localStorage.getItem("nama") || "-";
+
+document.getElementById("kl").textContent =
+"Kelas : " +
+(localStorage.getItem("kelas") || "-");
+
+document.getElementById("sk").textContent =
+"Sekolah : " +
+(localStorage.getItem("sekolah") || "-");
+
+</script>
+
+
+<script src="soal.js"></script>
+
+<script type="module" src="app.js"></script>
+
+</body>
+
+</html>
